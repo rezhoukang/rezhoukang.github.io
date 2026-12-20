@@ -1,6 +1,9 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 import { getCategoryUrl } from "@utils/url-utils.ts";
-import { categoryDefinitions, type CategoryDefinition } from "../data/categories";
+import {
+	type CategoryDefinition,
+	categoryDefinitions,
+} from "../data/categories";
 
 // // Retrieve posts and sort them by publication date
 async function getRawSortedPosts() {

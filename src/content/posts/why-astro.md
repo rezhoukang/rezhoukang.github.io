@@ -1,4 +1,5 @@
 ---
+
 title: 为什么用 Astro + Fuwari 搭这个博客
 published: 2026-12-20
 description: 纯 Markdown 写作、静态生成、零后端，部署在 GitHub Pages。
