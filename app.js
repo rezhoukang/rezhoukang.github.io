@@ -2,9 +2,8 @@ import { marked } from "https://cdn.jsdelivr.net/npm/marked@18.4.2/lib/marked.es
 
 const app = document.querySelector("#app");
 let site = {
-  title: "郑航的博客",
-  description: "技术、剪辑、自媒体与音乐。",
-  author: "郑航",
+  title: "rezhoukang",
+  author: "rezhoukang",
   avatar: "",
 };
 let posts = [];
@@ -214,7 +213,6 @@ function renderSidebar(activeCategory) {
       ${avatar}
       <div>
         <p class="profile-name">${escapeHtml(site.author || site.title)}</p>
-        <p class="profile-desc">${escapeHtml(site.description || "")}</p>
       </div>
     </div>
     ${categoryNav}
@@ -223,7 +221,7 @@ function renderSidebar(activeCategory) {
 
 function renderLayout({ title, description = "", content, currentHash, activeCategory = null }) {
   const fullTitle = title && title !== site.title ? `${title} - ${site.title}` : site.title;
-  const metaDescription = description || site.description || "";
+  const metaDescription = description || "";
   document.title = fullTitle;
   const meta = document.querySelector('meta[name="description"]');
   if (meta) meta.setAttribute("content", metaDescription);
@@ -263,15 +261,7 @@ function renderLayout({ title, description = "", content, currentHash, activeCat
     <div class="content">
 ${content}
     </div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p>© ${new Date().getFullYear()} ${escapeHtml(
-        site.author || site.title,
-      )} · 用 Markdown 写成</p>
-    </div>
-  </footer>`;
+  </main>`;
 }
 
 function renderPostSummary(post) {
@@ -293,7 +283,6 @@ function renderPostSummary(post) {
 function renderHome() {
   const content = `<section class="page-heading">
     <h1>文章</h1>
-    <p>${escapeHtml(site.description || "")}</p>
   </section>
   ${
     posts.length
@@ -302,7 +291,6 @@ function renderHome() {
   }`;
   return renderLayout({
     title: site.title,
-    description: site.description,
     content,
     currentHash: "#/",
   });
@@ -502,9 +490,8 @@ async function init() {
 
     const config = await configResponse.json();
     site = {
-      title: "郑航的博客",
-      description: "技术、剪辑、自媒体与音乐。",
-      author: "郑航",
+      title: "rezhoukang",
+      author: "rezhoukang",
       avatar: "",
       ...config,
     };
