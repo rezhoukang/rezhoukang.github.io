@@ -243,11 +243,6 @@ function renderLayout({ title, description = "", content, currentHash, activeCat
   return `<header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#/">
-        ${
-          site.avatar
-            ? `<img src="${escapeHtml(site.avatar)}" alt="" width="28" height="28">`
-            : ""
-        }
         <span>${escapeHtml(site.title)}</span>
       </a>
       <nav class="site-nav" aria-label="主导航">
