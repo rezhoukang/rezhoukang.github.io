@@ -2,5 +2,8 @@
   "title": "郑航的博客",
   "description": "技术、剪辑、自媒体与音乐。",
   "author": "郑航",
-  "avatar": "https://github.com/rezhoukang.png"
+  "avatar": "https://github.com/rezhoukang.png",
+  "repo": "rezhoukang/rezhoukang.github.io",
+  "branch": "main",
+  "contentDir": "content"
 }
