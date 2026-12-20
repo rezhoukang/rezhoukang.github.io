@@ -1,0 +1,53 @@
+---
+import I18nKey from "../../i18n/i18nKey";
+import { i18n } from "../../i18n/translation";
+import { type CategoryNode, getCategoryTree } from "../../utils/content-utils";
+import ButtonLink from "../control/ButtonLink.astro";
+import WidgetLayout from "./WidgetLayout.astro";
+
+const categories = await getCategoryTree();
+
+const COLLAPSED_HEIGHT = "14rem";
+const COLLAPSE_THRESHOLD = 12;
+
+const countNodes = (nodes: CategoryNode[]): number =>
+	nodes.reduce((total, node) => total + 1 + countNodes(node.children), 0);
+
+const isCollapsed = countNodes(categories) > COLLAPSE_THRESHOLD;
+
+interface Props {
+	class?: string;
+	style?: string;
+}
+const className = Astro.props.class;
+const style = Astro.props.style;
+---
+
+<WidgetLayout name={i18n(I18nKey.categories)} id="categories" isCollapsed={isCollapsed} collapsedHeight={COLLAPSED_HEIGHT}
+                class={className} style={style}
+>
+    {categories.map((category) =>
+        <div>
+            <ButtonLink
+                url={category.url}
+                badge={category.count > 0 ? String(category.count) : undefined}
+                label={`查看「${category.name}」分类下的全部文章`}
+            >
+                {category.label}
+            </ButtonLink>
+            {category.children.length > 0 &&
+                <div class="ml-3 pl-2 border-l border-[var(--line-divider)]">
+                    {category.children.map((child) =>
+                        <ButtonLink
+                            url={child.url}
+                            badge={child.count > 0 ? String(child.count) : undefined}
+                            label={`查看「${child.name}」分类下的全部文章`}
+                        >
+                            <span class="text-sm">{child.label}</span>
+                        </ButtonLink>
+                    )}
+                </div>
+            }
+        </div>
+    )}
+</WidgetLayout>
